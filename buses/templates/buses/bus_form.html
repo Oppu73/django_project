@@ -1,0 +1,27 @@
+{% extends "buses/base.html" %}
+{% block title %}{{ form_title }}{% endblock %}
+{% block content %}
+<section class="form-card">
+    <span class="eyebrow">BUS DETAILS</span>
+    <h1>{{ form_title }}</h1>
+    <form id="bus-form" method="post">
+        {% csrf_token %}
+        <label for="bus_number">Bus Number</label>
+        <input id="bus_number" name="bus_number" required value="{{ bus.bus_number|default:'' }}">
+
+        <label for="route">Route</label>
+        <input id="route" name="route" required value="{{ bus.route|default:'' }}">
+
+        <label for="driver_name">Driver Name</label>
+        <input id="driver_name" name="driver_name" required value="{{ bus.driver_name|default:'' }}">
+
+        <label for="capacity">Capacity</label>
+        <input id="capacity" name="capacity" required value="{{ bus.capacity|default:'' }}">
+
+        <div class="form-actions">
+            <button class="button primary" type="submit">Save Bus</button>
+            <a class="button secondary" href="{% url 'bus_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

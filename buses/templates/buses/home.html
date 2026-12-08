@@ -1,0 +1,13 @@
+{% extends "buses/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <span class="eyebrow">BUS ROUTE MANAGEMENT</span>
+    <h1>Manage your fleet records</h1>
+    <p>Add buses, maintain routes and keep driver and capacity details up to date.</p>
+    <div class="hero-actions">
+        <a class="button primary" href="{% url 'add_bus' %}">Add Bus</a>
+        <a class="button secondary" href="{% url 'bus_list' %}">View Buses</a>
+    </div>
+</section>
+{% endblock %}

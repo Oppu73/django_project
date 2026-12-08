@@ -2,12 +2,15 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from .models import Bus
 
+
 def home(request):
     return render(request, "buses/home.html")
+
 
 def bus_list(request):
     buses = Bus.objects.all().order_by("id")
     return render(request, "buses/bus_list.html", {"buses": buses})
+
 
 def add_bus(request):
     if request.method == "POST":
@@ -30,6 +33,7 @@ def add_bus(request):
         return redirect("bus_list")
 
     return render(request, "buses/bus_form.html", {"form_title": "Add a New Bus"})
+
 
 def edit_bus(request, pk):
     bus = get_object_or_404(Bus, pk=pk)
@@ -58,6 +62,7 @@ def edit_bus(request, pk):
         "form_title": "Edit Bus Details",
         "bus": bus,
     })
+
 
 def delete_bus(request, pk):
     bus = get_object_or_404(Bus, pk=pk)

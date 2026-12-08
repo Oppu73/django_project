@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Bus(models.Model):
     bus_number = models.CharField(max_length=30)
     route = models.CharField(max_length=150)

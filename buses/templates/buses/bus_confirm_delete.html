@@ -1,0 +1,16 @@
+{% extends "buses/base.html" %}
+{% block title %}Delete Bus{% endblock %}
+{% block content %}
+<section class="form-card confirm-card">
+    <span class="eyebrow">CONFIRM DELETE</span>
+    <h1>Delete this bus?</h1>
+    <p>Are you sure you want to delete <strong>{{ bus.bus_number }}</strong> on route <strong>{{ bus.route }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button class="button danger" type="submit">Delete Bus</button>
+            <a class="button secondary" href="{% url 'bus_list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
